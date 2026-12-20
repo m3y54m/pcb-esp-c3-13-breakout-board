@@ -8,8 +8,9 @@ It brings the module's GPIOs, `EN`, `TX`/`RX`, and power rails out to two 1×10 
 ## Features
 
 - USB-C receptacle (GCT USB4105-GF-A, USB 2.0) for 5 V power and the ESP32-C3's native USB, with 5.1 kΩ CC pull-downs so it gets 5 V from standard USB-C sources.
-- 200 mA resettable fuse (Littelfuse NANOSMDC020F-2) on `VBUS`.
-- AMS1117-3.3 LDO regulator that converts the 5 V input to 3.3 V for the module.
+- 500 mA resettable fuse (Littelfuse NANOSMDC050F/13.2-2) on `VBUS`, sized for the module's >500 mA peak supply recommendation.
+- TLV1117LV33 low-dropout regulator (Texas Instruments, 1 A, SOT-223) that converts the 5 V input to 3.3 V for the module.
+- 10 kΩ pull-up on the `GPIO2` strapping pin so the chip always starts in the expected boot mode.
 - Native USB (`GPIO18` = D−, `GPIO19` = D+) connected to the USB-C connector. The same signals are also available on header `J3` through 100 Ω series resistors.
 - Breadboard-friendly: the two headers are 22.86 mm (0.9 in) apart on the standard 2.54 mm grid and mount on the bottom side. The board fits a standard breadboard across the center channel and leaves one free hole next to each pin on both sides.
 - 2-layer PCB, 25.51 mm × 25.51 mm.
@@ -29,7 +30,7 @@ The KiCad 10 project is in [`project/`](project):
 The footprints and PCB layout follow the original Altium design closely. Changes from Rev A (Altium):
 
 - Rev B: the pin headers mount on the bottom side; small fabrication fixes for KiCad's design rules (two vias moved by less than 0.06 mm, the USB connector's plastic pegs drilled as non-plated holes, silkscreen texts resized and centered); a `REV` marking on the top silkscreen (see [Revisions](#revisions)).
-- Rev C: the micro-USB connector is replaced by a USB-C receptacle (GCT USB4105-GF-A, the same part as the [ESP32-S3-WROOM-1 breakout board](https://github.com/m3y54m/pcb-esp32-s3-wroom-1-breakout-board)) with two 5.1 kΩ CC pull-down resistors on the bottom side, and the routing around the connector is reworked.
+- Rev C: the micro-USB connector is replaced by a USB-C receptacle (GCT USB4105-GF-A, the same part as the [ESP32-S3-WROOM-1 breakout board](https://github.com/m3y54m/pcb-esp32-s3-wroom-1-breakout-board)) with two 5.1 kΩ CC pull-down resistors on the bottom side, and the routing around the connector is reworked. A design review also added a 10 kΩ pull-up on the `GPIO2` strapping pin, raised the fuse to 500 mA, and replaced the AMS1117-3.3 with the TLV1117LV33 (same SOT-223 footprint).
 
 3D models come from the standard KiCad libraries.
 

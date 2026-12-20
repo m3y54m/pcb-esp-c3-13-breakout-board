@@ -4623,7 +4623,7 @@
 				)
 			)
 		)
-		(property "Value" "AMS1117-3.3"
+		(property "Value" "TLV1117LV33"
 			(at 63.5 108.58 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4645,7 +4645,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.advanced-monolithic.com/pdf/ds1117.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlv1117lv.pdf"
 			(at 63.5 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -4656,7 +4656,29 @@
 				)
 			)
 		)
-		(property "Description" "1A Low Dropout regulator, positive, 3.3V fixed output, SOT-223"
+		(property "Description" "1A low-dropout regulator, positive, 3.3V fixed output, ceramic-cap stable, SOT-223"
+			(at 63.5 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 63.5 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TLV1117LV33DCYR"
 			(at 63.5 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -4886,7 +4908,7 @@
 				)
 			)
 		)
-		(property "Value" "200mA"
+		(property "Value" "500mA"
 			(at 62.23 30.48 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4940,7 +4962,7 @@
 				)
 			)
 		)
-		(property "MPN" "NANOSMDC020F-2"
+		(property "MPN" "NANOSMDC050F/13.2-2"
 			(at 62.23 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -4951,7 +4973,7 @@
 				)
 			)
 		)
-		(property "Voltage" "24V"
+		(property "Voltage" "13.2V"
 			(at 62.23 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -6529,6 +6551,215 @@
 			(justify left bottom)
 		)
 		(uuid "7bb9d38c-1146-4a88-bc4d-6344b07ef1d8")
+	)
+	(wire
+		(pts
+			(xy 111.76 86.36) (xy 111.76 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0e840cdc-d95a-4aa6-a86c-fdaa19741c4b")
+	)
+	(wire
+		(pts
+			(xy 111.76 95.25) (xy 111.76 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e953cde5-95d4-4fab-997c-098c11723502")
+	)
+	(wire
+		(pts
+			(xy 111.76 96.52) (xy 119.38 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "da26da15-0260-41ea-b757-19e29c0905e5")
+	)
+	(label "GPIO2"
+		(at 119.38 96.52 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9d22ead2-162b-46c9-a673-111a2ada2104")
+	)
+	(text "GPIO2 is a strapping pin and must be high at reset\n(ESP32-C3 datasheet, table 4). GPIO8 is pulled up on\nthe module and GPIO9 inside the chip; GPIO2 has\nno pull-up, so R5 provides it."
+		(exclude_from_sim no)
+		(at 104.14 107.95 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b2dde6bd-307b-44e5-8b6f-6ceca62c7d6b")
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 111.76 86.36 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "c31bf520-ce06-4e37-a2f2-ee16cb310e93")
+		(property "Reference" "#PWR17"
+			(at 111.76 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 111.76 82.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 111.76 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 111.76 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 111.76 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4e6807c7-0db7-40fb-b370-69a7f45c3656")
+		)
+		(instances
+			(project "esp-c3-13-breakout"
+				(path "/05cb6319-bdca-51e3-936e-f742817fbabf"
+					(reference "#PWR17")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 111.76 91.44 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c0690d2b-f1b4-4eff-93e1-83d18350ed3d")
+		(property "Reference" "R5"
+			(at 113.792 90.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 113.792 92.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "esp-c3-13-breakout:R_0805_2012Metric"
+			(at 109.982 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 111.76 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 111.76 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f37a0da3-3971-403c-96f8-f650559b21bf")
+		)
+		(pin "2"
+			(uuid "53a43968-8f46-4845-8349-892bbf853240")
+		)
+		(instances
+			(project "esp-c3-13-breakout"
+				(path "/05cb6319-bdca-51e3-936e-f742817fbabf"
+					(reference "R5")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(sheet_instances
 		(path "/"
