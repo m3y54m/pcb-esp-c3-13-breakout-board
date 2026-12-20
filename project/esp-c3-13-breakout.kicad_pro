@@ -670,8 +670,8 @@
   },
   "sheets": [],
   "text_variables": {
-    "BOARD_REV": "B",
-    "REVISION": "B.1"
+    "BOARD_REV": "C",
+    "REVISION": "C.1"
   },
   "tuning_profiles": {
     "meta": {

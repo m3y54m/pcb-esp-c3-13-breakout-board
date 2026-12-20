@@ -7,10 +7,10 @@ It brings the module's GPIOs, `EN`, `TX`/`RX`, and power rails out to two 1×10 
 
 ## Features
 
-- Micro-USB receptacle (Würth Elektronik 629105150921) for 5 V power and the ESP32-C3's native USB.
+- USB-C receptacle (GCT USB4105-GF-A, USB 2.0) for 5 V power and the ESP32-C3's native USB, with 5.1 kΩ CC pull-downs so it gets 5 V from standard USB-C sources.
 - 200 mA resettable fuse (Littelfuse NANOSMDC020F-2) on `VBUS`.
 - AMS1117-3.3 LDO regulator that converts the 5 V input to 3.3 V for the module.
-- Native USB (`GPIO18` = D−, `GPIO19` = D+) connected to the micro-USB connector. The same signals are also available on header `J3` through 100 Ω series resistors.
+- Native USB (`GPIO18` = D−, `GPIO19` = D+) connected to the USB-C connector. The same signals are also available on header `J3` through 100 Ω series resistors.
 - Breadboard-friendly: the two headers are 22.86 mm (0.9 in) apart on the standard 2.54 mm grid and mount on the bottom side. The board fits a standard breadboard across the center channel and leaves one free hole next to each pin on both sides.
 - 2-layer PCB, 25.51 mm × 25.51 mm.
 
@@ -24,15 +24,14 @@ The KiCad 10 project is in [`project/`](project):
 | `esp-c3-13-breakout.kicad_sch` | Schematic |
 | `esp-c3-13-breakout.kicad_pcb` | PCB layout |
 | `esp-c3-13-breakout.kicad_dru` | Custom design rules |
-| `lib/` | Project symbol and footprint libraries (registered in `sym-lib-table` and `fp-lib-table`) and the micro-USB 3D model |
+| `lib/` | Project symbol and footprint libraries (registered in `sym-lib-table` and `fp-lib-table`) |
 
-The circuit is unchanged from the Altium design, and the footprints and PCB layout follow it closely. Changes from Rev A:
+The footprints and PCB layout follow the original Altium design closely. Changes from Rev A (Altium):
 
-- The pin headers mount on the bottom side.
-- Small fabrication fixes for KiCad's design rules: two vias moved by less than 0.06 mm, the USB connector's plastic pegs drilled as non-plated holes, and silkscreen texts resized and centered.
-- A `REV` marking on the top silkscreen (see [Revisions](#revisions)).
+- Rev B: the pin headers mount on the bottom side; small fabrication fixes for KiCad's design rules (two vias moved by less than 0.06 mm, the USB connector's plastic pegs drilled as non-plated holes, silkscreen texts resized and centered); a `REV` marking on the top silkscreen (see [Revisions](#revisions)).
+- Rev C: the micro-USB connector is replaced by a USB-C receptacle (GCT USB4105-GF-A, the same part as the [ESP32-S3-WROOM-1 breakout board](https://github.com/m3y54m/pcb-esp32-s3-wroom-1-breakout-board)) with two 5.1 kΩ CC pull-down resistors on the bottom side, and the routing around the connector is reworked.
 
-Most 3D models come from the standard KiCad libraries.
+3D models come from the standard KiCad libraries.
 
 The original Altium Designer files are available in the git history (commit `505ec35` and earlier).
 
@@ -55,7 +54,7 @@ Revisions follow the drawing-revision convention of [ASME Y14.35](https://www.as
 | Letter (`B`) | Bare PCB revision | Anything in the fabrication files changes: copper, drills, outline, solder mask, paste, or silkscreen. The assembly number restarts at 1. | PCB title block and the `REV` text on the top silkscreen |
 | Number (`.1`) | Assembly revision | Only the schematic or BOM changes: part values, part numbers, fitted or not-fitted parts. The bare PCB can be reused. | Schematic title block, release files |
 
-Letters run A, B, C, …, Y, AA, AB, …, skipping I, O, Q, S, X, and Z. Rev A was the original Altium Designer board; the KiCad version starts at Rev B.1.
+Letters run A, B, C, …, Y, AA, AB, …, skipping I, O, Q, S, X, and Z. Rev A was the original Altium Designer board with micro-USB; the KiCad version starts at Rev B.1 (micro-USB), and Rev C.1 switches to USB-C.
 
 A schematic change that alters connections also changes the PCB, so it needs a new letter.
 
