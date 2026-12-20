@@ -15,6 +15,21 @@ It brings the module's GPIOs, `EN`, `TX`/`RX`, and power rails out to two 1×10 
 - Breadboard-friendly: the two headers are 22.86 mm (0.9 in) apart on the standard 2.54 mm grid and mount on the bottom side. The board fits a standard breadboard across the center channel and leaves one free hole next to each pin on both sides.
 - 2-layer PCB, 25.51 mm × 25.51 mm.
 
+## 3D View
+
+![3D render](https://raw.githubusercontent.com/m3y54m/pcb-esp-c3-13-breakout-board/generated/3d-render.png)
+
+## Schematic
+
+![Schematic](https://raw.githubusercontent.com/m3y54m/pcb-esp-c3-13-breakout-board/generated/schematic.png)
+
+A PDF version is available on the [`generated`](https://github.com/m3y54m/pcb-esp-c3-13-breakout-board/blob/generated/schematic.pdf) branch.
+
+## Datasheets
+
+- [ESP-C3-13 module specification](docs/esp-c3-13_specification.pdf)
+- [ESP32-C3 SoC datasheet](docs/esp32-c3_datasheet_en.pdf)
+
 ## Project
 
 The KiCad 10 project is in [`project/`](project):
@@ -87,21 +102,6 @@ On a tag, the KiCad workflow fails if:
 - the bare PCB changed since the previous release or pre-release of an earlier revision, but the letter did not change.
 
 It compares the generated Gerber and drill files, so saving the PCB without real changes does not count. Builds that are not tagged are labeled `<revision>-dev`, for example `B.1-dev`.
-
-## Schematic
-
-![Schematic](https://raw.githubusercontent.com/m3y54m/pcb-esp-c3-13-breakout-board/generated/schematic.png)
-
-A PDF version is available on the [`generated`](https://github.com/m3y54m/pcb-esp-c3-13-breakout-board/blob/generated/schematic.pdf) branch.
-
-## 3D View
-
-![3D render](https://raw.githubusercontent.com/m3y54m/pcb-esp-c3-13-breakout-board/generated/3d-render.png)
-
-## Datasheets
-
-- [ESP-C3-13 module specification](docs/esp-c3-13_specification.pdf)
-- [ESP32-C3 SoC datasheet](docs/esp32-c3_datasheet_en.pdf)
 
 ## License
 
