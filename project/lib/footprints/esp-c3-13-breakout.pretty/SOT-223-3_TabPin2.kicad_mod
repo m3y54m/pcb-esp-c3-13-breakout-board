@@ -1,0 +1,237 @@
+(footprint "SOT-223-3_TabPin2"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "SOT-223 3-lead, tab connected to pin 2")
+	(tags "SOT-223 regulator")
+	(property "Reference" "REF**"
+		(at -4.895215 3.5433 90)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "2919def0-6b37-416d-8c42-a736b2985fc6")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+			)
+		)
+	)
+	(property "Value" "SOT-223-3_TabPin2"
+		(at 0 4.4 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "663f77ce-5960-4efd-8c31-a003b5c80f8d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4da0c941-8acb-4fb8-b47e-298229de8db2")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify mirror)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5a4c9437-7e80-4c6e-b7cd-7d4b86ae3aff")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify mirror)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -1.85 -3.35)
+		(end -1.85 3.35)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6e999780-994a-414b-beb5-e8eb3ac07b60")
+	)
+	(fp_line
+		(start 1.85 -3.35)
+		(end -1.85 -3.35)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "ed7db7a7-7210-4da8-8521-d9e663274411")
+	)
+	(fp_line
+		(start 1.85 -3.35)
+		(end 1.85 3.35)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "26919930-24d7-4d2f-b1a7-df42becc1727")
+	)
+	(fp_line
+		(start 1.85 3.35)
+		(end -1.85 3.35)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "f7be80fb-68c5-4a50-be29-a2a145cf488b")
+	)
+	(fp_circle
+		(center -4.7 -2.35)
+		(end -4.825 -2.35)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "b968e814-b1d5-47c0-9adc-58eddc1f3d43")
+	)
+	(fp_line
+		(start -4.05 -3.45)
+		(end -4.05 3.45)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "ac4dbda2-bb1f-4d21-9e0b-554d1e6577dc")
+	)
+	(fp_line
+		(start 4.05 -3.45)
+		(end -4.05 -3.45)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "2990a24e-ff35-4115-9f72-abb19c8d1559")
+	)
+	(fp_line
+		(start 4.05 -3.45)
+		(end 4.05 3.45)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "b7f72078-6405-4ea9-8c0a-5fddfc1b336c")
+	)
+	(fp_line
+		(start 4.05 3.45)
+		(end -4.05 3.45)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "d90b2471-5fa4-4b27-a076-f647d6b6bac1")
+	)
+	(fp_line
+		(start -1.85 -3.35)
+		(end -1.85 3.35)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "0aafd76e-7ef1-4d8b-8658-aa8cd8c92013")
+	)
+	(fp_line
+		(start 1.85 -3.35)
+		(end -1.85 -3.35)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "ab4fc3d4-38fc-476f-b0df-16e7edbf751d")
+	)
+	(fp_line
+		(start 1.85 -3.35)
+		(end 1.85 3.35)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "9da10087-e02c-4ad0-8e48-f187e01f7a5f")
+	)
+	(fp_line
+		(start 1.85 3.35)
+		(end -1.85 3.35)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "5019d9c9-cfa2-4752-943c-ab277a636b16")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "518e432f-0ed3-47e3-bccb-82a6a7bfc98f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -3.2 -2.3)
+		(size 1.5 1.2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "541525d7-99a1-49f9-8fc5-a0edea384252")
+	)
+	(pad "2" smd rect
+		(at -3.2 0)
+		(size 1.5 1.2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "6011ab0e-449e-452c-9fd0-fb0f01d14988")
+	)
+	(pad "2" smd rect
+		(at 3.2 0)
+		(size 1.5 3.3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "e7567b50-9c9d-420c-8069-a6a9c42c85b3")
+	)
+	(pad "3" smd rect
+		(at -3.2 2.3)
+		(size 1.5 1.2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "b8b1e14d-1dc6-4d77-97d7-12cd9ae925a0")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-223.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
