@@ -15,7 +15,6 @@ env:
   SCH: project/esp-c3-13-breakout.kicad_sch
   PCB: project/esp-c3-13-breakout.kicad_pcb
   OUT: out
-  BASE: esp-c3-13-breakout
 
 jobs:
   build:
@@ -42,6 +41,74 @@ jobs:
           mkdir -p "$HOME/.config/kicad/10.0"
           cp "$tpl/sym-lib-table" "$tpl/fp-lib-table" "$HOME/.config/kicad/10.0/"
 
+      # Revision scheme (see README): REVISION = <board letter>.<assembly number>, e.g. B.1.
+      # The letter changes only when the bare PCB changes; the number when only the assembly changes.
+      - name: Revision
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          pro="${PCB%.kicad_pcb}.kicad_pro"
+          read -r REVISION BOARD_REV < <(python3 -c 'import json, sys
+          v = json.load(open(sys.argv[1])).get("text_variables", {})
+          print(v.get("REVISION", "-"), v.get("BOARD_REV", "-"))' "$pro")
+
+          re='^([A-HJ-NPRT-WY]{1,2})\.([1-9][0-9]*)$'
+          fail() { echo "::error::$*"; exit 1; }
+          [[ $REVISION =~ $re ]] \
+            || fail "REVISION '$REVISION' must look like B.1 (letters I, O, Q, S, X and Z are not used)"
+          letter=${BASH_REMATCH[1]} number=${BASH_REMATCH[2]}
+          [[ $BOARD_REV == "$letter" ]] || fail "BOARD_REV '$BOARD_REV' does not match REVISION '$REVISION'"
+
+          label="$REVISION-dev"
+          if [[ $GITHUB_REF_TYPE == tag ]]; then
+            suffix=${GITHUB_REF_NAME#"rev$REVISION"}
+            [[ $GITHUB_REF_NAME == "rev$REVISION"* && ( -z $suffix || $suffix =~ ^-rc[1-9][0-9]*$ ) ]] \
+              || fail "Tag $GITHUB_REF_NAME does not match the project revision; expected rev$REVISION or rev$REVISION-rcN"
+            label=${GITHUB_REF_NAME#rev}
+
+            prev=$(git describe --tags --abbrev=0 --match 'rev*' \
+              --exclude "rev$REVISION" --exclude "rev$REVISION-rc*" HEAD^ 2>/dev/null || true)
+            if [[ -n $prev ]]; then
+              prev_rev=${prev#rev}; prev_rev=${prev_rev%%-rc*}
+              [[ $prev_rev =~ $re ]] || fail "Cannot parse previous tag $prev"
+              prev_letter=${BASH_REMATCH[1]} prev_number=${BASH_REMATCH[2]}
+
+              # Compare fabrication outputs, ignoring comments, dates and X2 attributes.
+              fab() {
+                mkdir -p "$2"
+                kicad-cli pcb export gerbers --no-x2 --no-netlist --use-drill-file-origin \
+                  --layers "F.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts" \
+                  -o "$2/" "$1/$PCB" >/dev/null
+                kicad-cli pcb export drill --format excellon --drill-origin plot --excellon-separate-th \
+                  -o "$2/" "$1/$PCB" >/dev/null
+                rm -f "$2"/*.gbrjob
+                sed -i -e '/^G04/d' -e '/^%TF/d' -e '/^;/d' "$2"/*
+              }
+              git worktree add -q /tmp/prev "$prev"
+              fab "$GITHUB_WORKSPACE" /tmp/fab-new
+              if [[ -f /tmp/prev/$PCB ]]; then fab /tmp/prev /tmp/fab-old; fi
+              if diff -rq /tmp/fab-old /tmp/fab-new >/dev/null 2>&1; then pcb_changed=0; else pcb_changed=1; fi
+
+              if [[ $letter == "$prev_letter" ]]; then
+                (( pcb_changed == 0 )) \
+                  || fail "The bare PCB changed since $prev; bump the board letter (BOARD_REV) instead of the assembly number"
+                (( number > prev_number )) || fail "Assembly number must increase after $prev"
+              else
+                (( ${#letter} > ${#prev_letter} )) || [[ ${#letter} == "${#prev_letter}" && $letter > $prev_letter ]] \
+                  || fail "Board letter $letter must come after $prev_letter"
+                (( number == 1 )) || fail "A new board letter starts at assembly number 1 ($letter.1)"
+                (( pcb_changed == 1 )) || echo "::warning::Board letter bumped but the bare PCB is unchanged since $prev"
+              fi
+              echo "Previous release: $prev (bare PCB changed: $pcb_changed)"
+            fi
+          fi
+
+          echo "Revision $label (board $BOARD_REV)"
+          {
+            echo "REVISION=$REVISION"
+            echo "REVISION_LABEL=$label"
+            echo "BASE=$NAME-rev$label"
+          } >> "$GITHUB_ENV"
+
       - name: ERC
         run: |
           mkdir -p "$OUT"
@@ -57,7 +124,7 @@ jobs:
 
       - name: Schematic PDF and PNG
         run: |
-          kicad-cli sch export pdf -o "$OUT/schematic.pdf" "$SCH"
+          kicad-cli sch export pdf --define-var "REVISION=$REVISION_LABEL" -o "$OUT/schematic.pdf" "$SCH"
           pdftoppm -png -r 150 -singlefile "$OUT/schematic.pdf" "$OUT/schematic"
 
       - name: 3D render
@@ -94,7 +161,8 @@ jobs:
           # Generated files
 
           Built by the [KiCad workflow](https://github.com/${GITHUB_REPOSITORY}/actions/workflows/kicad.yml)
-          from commit [\`${GITHUB_SHA::7}\`](https://github.com/${GITHUB_REPOSITORY}/commit/${GITHUB_SHA}).
+          from commit [\`${GITHUB_SHA::7}\`](https://github.com/${GITHUB_REPOSITORY}/commit/${GITHUB_SHA}),
+          revision **${REVISION_LABEL}**.
           Do not edit this branch by hand; it is overwritten on every push to \`master\`.
 
           | File | Contents |

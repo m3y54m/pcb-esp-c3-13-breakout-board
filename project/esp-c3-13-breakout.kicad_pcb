@@ -10,7 +10,7 @@
 	(title_block
 		(title "ESP-C3-13 Breakout Board")
 		(date "2026-12-20")
-		(rev "B")
+		(rev "${BOARD_REV}")
 		(company "Meysam Parvizi")
 		(comment 1 "https://github.com/m3y54m/pcb-esp-c3-13-breakout-board")
 	)
@@ -6986,6 +6986,17 @@
 				(thickness 0.17)
 			)
 			(justify bottom)
+		)
+	)
+	(gr_text "REV ${BOARD_REV}"
+		(at 155.6 114.5 0)
+		(layer "F.SilkS")
+		(uuid "b5910ccd-62d8-4d72-9e5a-46ab1f60a6ee")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
 		)
 	)
 	(gr_text "ESP-C3-13"

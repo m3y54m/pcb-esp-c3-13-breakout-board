@@ -7,7 +7,7 @@
 	(title_block
 		(title "ESP-C3-13 Breakout Board")
 		(date "2026-12-20")
-		(rev "B")
+		(rev "${REVISION}")
 		(company "Meysam Parvizi")
 		(comment 1 "https://github.com/m3y54m/pcb-esp-c3-13-breakout-board")
 	)
