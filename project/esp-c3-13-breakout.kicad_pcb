@@ -7585,7 +7585,7 @@
 		)
 	)
 	(gr_text "REV ${BOARD_REV}"
-		(at 156 114.5 0)
+		(at 153.7461 107.598599 0)
 		(layer "F.SilkS")
 		(uuid "b5910ccd-62d8-4d72-9e5a-46ab1f60a6ee")
 		(effects
@@ -7593,6 +7593,7 @@
 				(size 0.8 0.8)
 				(thickness 0.15)
 			)
+			(justify left)
 		)
 	)
 	(gr_text "ESP-C3-13"
